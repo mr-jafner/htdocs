@@ -1,0 +1,120 @@
+# Shareables page (jafner.com/shareables.html)
+# Each book needs: title, author, why. Then either `isbn:` (makes a Bookshop.org
+# affiliate link) or `link:` + `link_text:`. `bonus:` and `id:` are optional.
+# Markdown links like [this](https://...) work inside text fields.
+products:
+- title: Accupressure Mat
+  why: This isn't the exact one I have, but they all should be about the same.... and they do wonders
+  link: https://a.co/d/hpeG8Ur
+  link_text: Buy on Amazon
+books:
+- category: Understanding the World
+  books:
+  - id: factfulness
+    title: Factfulness
+    author: Hans Rosling
+    why: This book outlines how to really understand the world around us, with approachable statistical frameworks
+    bonus: Take [this quiz](https://upgrader.gapminder.org/) before you read the book
+    link: https://www.gapminder.org/factfulness-book/
+    link_text: Book Website
+  - title: Clear Thinking
+    author: Shane Parish
+    why: Outlines how to understand when you're making a decision and how to think through decisions - applicable from day to day life and up to the big decisions
+    link: https://fs.blog/clear/
+    link_text: Book Site
+  - title: The Great Mental Models Vol 1
+    author: Shane Parrish
+    why: The whole series is a great reference, but I feel the first is the biggest value for building a base of mental models
+    link: https://fs.blog/tgmm/
+    link_text: Book Series Site
+- category: Understanding Yourself
+  books:
+  - id: peace
+    title: Peace is Every Step
+    author: Thich Nhat Hanh
+    why: This book made mindfulness click for me - I found it integral in walking steady
+    isbn: '9780553351392'
+  - id: on-grief
+    title: On Grief & Grieving
+    author: Elizabeth Kubler-Ross
+    why: The first chapter alone should be mandatory reading for everyone - the rest of the book is to help process
+    isbn: '9781476775555'
+  - id: architecture-happiness
+    title: The Architecture of Happiness
+    author: Alain de Botton
+    why: A good read to keep you thinking both about your external environment and your internal state.
+    isbn: '9780307277244'
+  - id: perfect
+    title: How to be Perfect
+    author: Michael Schur
+    why: A fun look at moral ethics from the creator of *The Good Place*... yes, fun.
+    isbn: '9781982159320'
+- category: Living in the World
+  books:
+  - id: iwty
+    title: I Will Teach You to be Rich
+    author: Ramit Sethi
+    why: This book took me from no idea what to do with money to feeling in control of my finances - should be required reading for everyone
+    isbn: '9781523505746'
+  - id: getting-to-yes
+    title: Getting to Yes
+    author: Roger Fisher
+    why: A great book on negotiation tactics that can be applied in everyday life.
+    isbn: '9780143118756'
+- category: Fun & Interesting
+  books:
+  - id: invent-everything
+    title: How to Invent Everything
+    author: Ryan North
+    why: This is just a fun book walking through how to reinvent many common parts of civilization from scratch, from a great comics writer
+    link: https://howtoinventeverything.com
+    link_text: Book Site
+  - id: city-mars
+    title: A City on Mars
+    author: the Weinersmiths
+    why: A fun pop-science book exploring the possibilities and challenges of living off Earth.
+    link: https://www.acityonmars.com/
+    link_text: Book Site
+  - id: sapiens
+    title: Sapiens
+    author: Yuval Noah Harari
+    why: A sweeping overview of human history from our origins to the present day.
+    isbn: '9780063422001'
+  - id: understanding-exposure
+    title: Understanding Exposure
+    author: Brian Peterson
+    why: This book gave me understanding of how to setup taking photos when I first got my DSLR, and then I could explore from there
+    isbn: '9781607748502'
+podcasts:
+- title: The End of the World with Josh Clark
+  why: Josh is a great host walking through interesting problems we may face in the future and how we might solve them - Originally released in 2017, it is still relevant today
+  link: https://www.iheart.com/podcast/105-the-end-of-the-world-with-30006093/
+  link_text: Listen Now
+- title: Hardcore History with Dan Carlin
+  why: A long-form deep dive history podcast that approaches history as an amazing story
+  link: https://www.dancarlin.com/hardcore-history-series/
+  link_text: Listen Now
+- title: The Knowledge Project
+  why: Shane explores how people succeed, specifically how their mental approaches get them there
+  link: https://fs.blog/knowledge-project/
+  link_text: Listen Now
+- title: The Art of Manliness
+  why: The podcast covvers a wide range of topics - not every episode is for everyone, but there are always good ones to find
+  link: https://www.artofmanliness.com/podcast/
+  link_text: Listen Now
+- title: The Tim Ferriss Show
+  why: Tim interviews high performers across many fields to extract their routines, habits, and tools
+  link: https://tim.blog/podcast/
+  link_text: Listen Now
+- title: What Roman Mars Can Learn About Con Law
+  why: A podcast about design and architecture, exploring the often overlooked aspects of our world
+  link: https://99percentinvisible.org/episodes/what-roman-mars-can-learn-about-con-law/
+  link_text: Listen Now
+- title: James Bonding
+  why: A fun podcast diving into the James Bond movies, hosted by comedy greats Matt Mira and Brian Ibbott
+  link: https://podcasts.apple.com/us/podcast/james-bonding/id695880236
+  link_text: Listen Now
+- title: Daniel and Kelly's Extraodinary Universe
+  why: Daniel and Kelly take a fun, but grounded approach to exploring science and the universe.
+  link: https://www.iheart.com/podcast/105-daniel-and-kellys-extraord-29862087/
+  link_text: Listen Now
