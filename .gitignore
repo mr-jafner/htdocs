@@ -1,6 +1,7 @@
+# build output
+_site/
+__pycache__/
+.venv/
+# old local-only files
 pub/
-template.html
-recipes_folder/recipe_template.html
 sync.ffs_db
-
-

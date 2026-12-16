@@ -1,0 +1,42 @@
+# Site-wide settings for build.py.
+
+# Bookshop.org affiliate id used for books that have an `isbn:`.
+bookshop_affiliate_id: "118423"
+
+# Extra URLs that should serve the same page (old links keep working).
+# key = built page, value = list of other paths that get a copy.
+aliases:
+  recipes.html: [recipes]
+  gifts.html: [gifts]
+  pythonquickstart.html: [pythonquickstart]
+  productsystems.html: [productsystems]
+  pane.html: [pane]
+
+# Paths on jafner.com that live on the server but are NOT built from this repo
+# (apps, data files, images). Links to them are not checked, and the server
+# pull script never touches them.
+external_paths:
+  - pub/
+  - learning_sql/
+  - learning_git/
+  - learning_openbsdadmin/
+  - learning_docker/
+  - learning_electronics/
+  - learning_guitar/
+  - learning_voice/
+  - learner_inkscape/
+  - turbo-learning/
+  - swimlanes/
+  - synapse/
+  - traveltogether/
+  - trashcut.com/
+  - test/
+  # Pages that are on the server but not in this repo yet (Dec 2026).
+  # Remove each line once its page is moved into the repo.
+  - about.html
+  - assets/
+  - metal_albums.html
+  - metal_albums.csv
+  - pitch-birdstop.html
+  - toolbox_python.html
+  - common/

@@ -1,0 +1,61 @@
+# Builds jafner.com on every push and pull request.
+# On main, the built site is published to the `deploy` branch.
+# The server pulls `deploy` on a timer (see deploy/README.md); nothing here
+# can log in to the server.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only used to push the deploy branch from main
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: pip install -r requirements.txt
+
+      - name: Build (fails on broken internal links)
+        run: python build.py --strict
+
+      - name: Keep a copy of the built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          include-hidden-files: true
+          retention-days: 7
+
+      - name: Publish to the deploy branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd _site
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Build on top of the previous deploy commit so history shows each change.
+          if git fetch -q --depth 1 origin deploy; then git reset -q --soft FETCH_HEAD; fi
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Built site is unchanged; nothing to publish."
+            exit 0
+          fi
+          git commit -q -m "Build of ${GITHUB_SHA::7}"
+          git push -q origin HEAD:deploy

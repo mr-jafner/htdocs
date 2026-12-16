@@ -1,0 +1,12 @@
+# Gift ideas page (jafner.com/gifts). Each item: title, why, link, link_text.
+heading: Gift Ideas for Jeff
+intro: Here are some ideas of things I might want
+gifts:
+- title: 'Classic Give''r Gloves - Size: Large, Waxed: Yes'
+  why: I really like the heavier Give'r gloves and mittens I have - these would be nice for warmer weather (and I wouldn't say no to having them embossed)
+  link: https://www.give-r.com/products/classic-giver-gloves
+  link_text: Give'r's Site
+- title: 'Darn Tough socks - Size: Medium'
+  why: My current favorite socks - very durable so far and comfortable, any of their styles should do, though prefer not black socks
+  link: https://darntough.com/
+  link_text: Darn Tough's Site
