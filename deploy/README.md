@@ -32,8 +32,11 @@ doas install -o root -g wheel -m 644 /tmp/sites.conf /etc/sitedeploy/sites.conf
 doas -u _sitedeploy /usr/local/bin/pull-site -n
 ```
 
-Read the dry-run list before going further. Every "changed" line is a live file
-that the repo version would replace.
+Read the dry-run list before going further. A "replaced" line is a live file
+that the repo version would replace. Before it replaces one, the script saves a
+copy under `/var/sitedeploy/replaced/`, so a page edited by hand on the server
+is never lost, but ideally the list has no "replaced" lines because the repo
+already has the live version.
 
 ## Going live
 

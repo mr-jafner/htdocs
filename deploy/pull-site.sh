@@ -6,7 +6,9 @@
 # sites.conf it fetches the branch, and if it changed since the last run it
 # copies the files into the target folder. It only ever writes, and deletes,
 # files listed in the site's .site-manifest (written by build.py), so anything else in the web root
-# (apps, CSVs, images, other sites) is left alone.
+# (apps, CSVs, images, other sites) is left alone. If it has to replace a file
+# that it did not write itself (for example a page uploaded by hand), it first
+# saves a copy under $STATE/replaced/, so nothing is lost.
 #
 #   pull-site        do it
 #   pull-site -n     dry run: show what would change, touch nothing
@@ -86,16 +88,25 @@ deploy_one() {
 	[ -f "$old_manifest" ] || : > "$old_manifest"
 
 	[ "$DRY" -eq 1 ] && log "$name: dry run for $short, nothing will be written"
+	saved="$STATE/replaced/$name/$(date '+%Y%m%d-%H%M%S')"
+	kept=0
 
 	# Copy new and changed files. Each file is written to a temp name and
 	# then renamed, so a visitor never sees half a file.
 	while read -r f; do
 		[ -n "$f" ] || continue
 		if [ ! -e "$target/$f" ]; then what=new
-		elif ! cmp -s "$stage/$f" "$target/$f"; then what=changed
-		else continue
+		elif cmp -s "$stage/$f" "$target/$f"; then continue
+		elif grep -Fxq -- "$f" "$old_manifest"; then what=changed
+		else what=replaced
 		fi
 		if [ "$DRY" -eq 1 ]; then echo "  $what  $f"; continue; fi
+		if [ "$what" = replaced ]; then
+			# Not ours: keep a copy of what was there.
+			mkdir -p "$(dirname "$saved/$f")" || return 1
+			cp -p "$target/$f" "$saved/$f" || return 1
+			kept=1
+		fi
 		mkdir -p "$(dirname "$target/$f")" || return 1
 		cp "$stage/$f" "$target/$f.pull-site-tmp" || return 1
 		mv -f "$target/$f.pull-site-tmp" "$target/$f" || return 1
@@ -112,6 +123,9 @@ deploy_one() {
 	[ "$DRY" -eq 1 ] && return 0
 	cp "$manifest" "$old_manifest" || return 1
 	echo "$new" > "$STATE/$name.rev" || return 1
+	if [ "$kept" -eq 1 ]; then
+		log "$name: copies of replaced files are in $saved"
+	fi
 	log "$name: deployed $short"
 }
 

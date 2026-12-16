@@ -26,3 +26,17 @@ external_paths:
   - learning_voice/
   - learner_inkscape/
   - turbo-learning/
+  - swimlanes/
+  - synapse/
+  - traveltogether/
+  - trashcut.com/
+  - test/
+  # Pages that are on the server but not in this repo yet (Dec 2026).
+  # Remove each line once its page is moved into the repo.
+  - about.html
+  - assets/
+  - metal_albums.html
+  - metal_albums.csv
+  - pitch-birdstop.html
+  - toolbox_python.html
+  - common/
